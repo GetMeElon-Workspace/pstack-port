@@ -48,11 +48,23 @@ TEAMKIT="$SRC/cursor-team-kit/skills"
 # ---------------------------------------------------------------------------
 # 2. Copy map: upstream path -> repo path (all verbatim before transforms).
 # ---------------------------------------------------------------------------
+LOCAL_SKILLS=(file-pr full-stop leaving-pr-comments)
+[ -d "$PSTACK/skills" ]
+for skill in "${LOCAL_SKILLS[@]}"; do
+  [ -d "$ROOT/skills/$skill" ] || continue
+  cp -R "$ROOT/skills/$skill" "$WORKDIR/"
+done
+
 rm -rf "$ROOT/skills" "$ROOT/agents" "$ROOT/docs" "$ROOT/assets"
 mkdir -p "$ROOT/skills" "$ROOT/agents" "$ROOT/docs/benny" "$ROOT/assets"
 
 # pstack skills
-cp -R "$PSTACK/skills/." "$ROOT/skills/"
+while IFS= read -r -d '' skill; do
+  case "${skill##*/}" in
+    statechart|file-pr|full-stop|leaving-pr-comments) continue ;;
+  esac
+  cp -R "$skill" "$ROOT/skills/"
+done < <(find "$PSTACK/skills" -mindepth 1 -maxdepth 1 -print0)
 
 # benny automation skills land as skills/benny-<name>
 for d in "$PSTACK/automations/benny/skills"/*/; do
@@ -117,6 +129,11 @@ echo "$NAME_TABLE" | while IFS='|' read -r path old new; do
   fi
 done
 
+for skill in "${LOCAL_SKILLS[@]}"; do
+  [ -d "$WORKDIR/$skill" ] || continue
+  cp -R "$WORKDIR/$skill" "$ROOT/skills/"
+done
+
 # ---------------------------------------------------------------------------
 # 4. Regenerate .devin-plugin/plugin.json from the upstream manifest.
 # Drops Cursor-only keys; everything else passes through, so upstream
@@ -159,7 +176,7 @@ done
 for p in "$PSTACK"/*; do
   base="$(basename "$p")"
   case "$base" in
-    LICENSE|README.md|agents|assets|automations|docs|skills|.gitignore) ;;
+    LICENSE|README.md|agents|assets|automations|docs|skills|.gitignore|plugin.json) ;;
     *) REVIEW+=("unmapped upstream path: pstack/$base (decide where it lands)") ;;
   esac
 done
