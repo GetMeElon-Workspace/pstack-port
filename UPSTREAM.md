@@ -6,14 +6,14 @@ This repo is the Devin port of record for pstack.
 
 - Upstream: [cursor/plugins](https://github.com/cursor/plugins), `pstack/` directory
 - Author: Lauren Tan ([poteto](https://x.com/poteto)), MIT license
-- Last synced upstream SHA: `ccb5507cec1546dc88135c1139c811e6c59115ba` (pstack version 0.15.15)
+- Last synced upstream SHA: `2fe20ae5594afb9531310e2757d2b9b07d931124` (pstack version 0.15.51)
 - Vendored at the same SHA: `cursor-team-kit/skills/{deslop,control-cli,control-ui}`
 
 ## File map
 
 | Upstream path | Repo path | Notes |
 |---|---|---|
-| `pstack/skills/<n>/` | `skills/<n>/` | verbatim plus transforms below |
+| `pstack/skills/<n>/` | `skills/<n>/` | verbatim plus port edits; `statechart` omitted to avoid bundling its TLA+/Lean toolchain and test corpus |
 | `pstack/automations/benny/skills/<n>/` | `skills/benny-<n>/` | renamed so all skills live in one flat dir |
 | `pstack/automations/benny/{README,FOR_AGENTS,templates}` | `docs/benny/` | verbatim |
 | `cursor-team-kit/skills/{deslop,control-cli,control-ui}/` | `skills/<n>/` | vendored so pstack references resolve |
@@ -23,11 +23,16 @@ This repo is the Devin port of record for pstack.
 | `pstack/README.md` | `docs/upstream-README.md` | reference copy; the root README is ours |
 | `pstack/assets/` | `assets/` | verbatim (plugin logo) |
 | `pstack/.cursor-plugin/plugin.json` | `.devin-plugin/plugin.json` | regenerated; Cursor-only keys dropped: `logo`, `category`, `tags`, `skills`, `agents` |
+| `pstack/plugin.json` | not copied | Devin uses the manifest regenerated from `pstack/.cursor-plugin/plugin.json` |
 | `pstack/.gitignore` | not copied | repo root has its own `.gitignore` |
+
+## TStack provenance
+
+[`t3dotgg/tstack`](https://github.com/t3dotgg/tstack) (MIT, [license notice](./LICENSE-TSTACK)), commit `b4260d887cf22bd26617cdf86847138577d46414`: `file-pr` and `full-stop` are adapted to the port's Babysit playbook; `leaving-pr-comments` is copied verbatim. The sync script preserves these three local skills.
 
 ## Transforms applied on sync
 
-`scripts/sync-upstream.sh` applies these and nothing else:
+`scripts/sync-upstream.sh` applies these mechanical transforms:
 
 1. Delete frontmatter lines `disable-model-invocation: true` in every `skills/*/SKILL.md`. Devin treats the flag as fully uninvocable. The match is anchored to a whole line, so prose mentions are untouched.
 2. Frontmatter `name:` normalizations (explicit table in the script):
@@ -38,6 +43,8 @@ This repo is the Devin port of record for pstack.
    - `skills/benny-reproduce-and-fix-issues/SKILL.md`: `reproduce-and-fix-issues` to `benny-reproduce-and-fix-issues`
    - `agents/comment-sicko.md`: `Comment Sicko` to `comment-sicko`
 3. `.devin-plugin/plugin.json` regenerated from the upstream manifest minus the Cursor-only keys above.
+
+The port's PR workflows stop at merge-ready and hand off to the operator. Agents do not merge, enable auto-merge, enter merge queues, delegate merging, or force-push. After resyncing, review the upstream changes and reapply the handoff guardrails and other port edits to refreshed skills, playbooks, and guide pages before committing.
 
 ## How to sync
 
