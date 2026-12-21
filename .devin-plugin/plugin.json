@@ -1,16 +1,19 @@
 {
-  "name": "pstack-port",
-  "displayName": "pstack-port",
-  "version": "0.15.51",
-  "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+  "name": "dstack",
+  "displayName": "Dstack",
+  "version": "1.0.0",
+  "description": "One Devin workflow from idea to review-ready PR: PStack playbooks, Matt Pocock’s engineering and productivity skills, and TStack PR handoff.",
   "author": {
-    "name": "Lauren Tan"
+    "name": "Dstack contributors"
   },
-  "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
-  "repository": "https://github.com/cursor/plugins",
+  "homepage": "https://github.com/GetMeElon-Workspace/pstack-port",
+  "repository": "https://github.com/GetMeElon-Workspace/pstack-port",
   "license": "MIT",
   "keywords": [
+    "dstack",
     "pstack",
+    "tstack",
+    "mattpocock",
     "poteto-mode",
     "workflow",
     "principles",

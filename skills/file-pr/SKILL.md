@@ -9,6 +9,11 @@ Before filing, check whether a PR for this branch already exists. Review the
 diff locally against the base branch (usually `origin/main`) to make sure its
 contents match the goal.
 
+If the branch already has a PR, use it instead of filing a duplicate. Follow
+the repository template first. Use [pr](../pr/SKILL.md) for before/after
+evidence and a short note on risk and reversibility. Integrate those details
+into the existing sections, not a second template.
+
 PR titles usually become commit messages, so follow the repository's title
 conventions. Look at recently merged PRs and Git history for examples. Prefer a
 concise, human-readable title that explains why the change matters:

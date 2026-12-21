@@ -1,5 +1,7 @@
 # Set up pstack
 
+> For Devin use the [Dstack installation and quickstart](../../README.md#install) instead of this upstream setup page.
+
 In this page you install the plugin, pick which models pstack uses, and run your first task. Setup is one command plus a short conversation.
 
 ## Install the plugin

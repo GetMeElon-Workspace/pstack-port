@@ -5,6 +5,8 @@ description: Configure which models pstack uses per role and at what reasoning b
 
 # Setup pstack
 
+On Devin, do not write Cursor or Claude rules. Explain the available model choices and report any unsupported settings without claiming to apply them. For issue tracker, labels or domain docs, direct the user to [setup-matt-pocock-skills](../setup-matt-pocock-skills/SKILL.md). Stop here on Devin.
+
 Write `~/.cursor/rules/pstack-models.mdc`, an always-applied rule that sets pstack's model per role.
 
 ## Steps
