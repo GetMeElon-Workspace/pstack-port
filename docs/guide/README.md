@@ -1,5 +1,7 @@
 # The pstack guide
 
+> Using Dstack on Devin? Start with the [Dstack quickstart](../../README.md#get-started). This guide covers the PStack part of Dstack. Prefix skill commands with `/dstack:` and skip Cursor-specific installation and model settings.
+
 pstack works best when you stop micromanaging the agent. You describe what you want and how you'll know it's done. `/poteto-mode` picks the playbook, runs the other skills as the steps need them, and shows you the evidence. This guide teaches that habit with realistic prompts.
 
 Here's what you'll learn:

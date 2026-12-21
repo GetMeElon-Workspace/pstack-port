@@ -5,6 +5,8 @@ description: Guides users through pstack setup, /poteto-mode, and picking the sk
 
 # Poteto help
 
+**On Devin**, use [Dstack's install instructions](../../README.md#install) and give commands with the `/dstack:` prefix. For cross-workflow questions consult [flow](../flow/SKILL.md), including [ask-matt](../ask-matt/SKILL.md) for planning and [full-stop](../full-stop/SKILL.md) for PR handoff. Link to `https://github.com/GetMeElon-Workspace/pstack-port/blob/main/` plus the repo path. Skip Cursor-specific setup, model rules and shortcuts below. Devin can select skills by description; explicitly requested workflows still require user intent.
+
 Answer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.
 
 A message that asks for work, such as "use pstack to fix this bug", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.

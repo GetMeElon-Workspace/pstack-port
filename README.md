@@ -1,82 +1,72 @@
-# pstack for Devin
+# Dstack
 
-A Devin-native port of [pstack](https://github.com/cursor/plugins/tree/main/pstack), the Cursor plugin by [Lauren Tan](https://x.com/poteto) (poteto). Upstream is MIT licensed; this port keeps the same license and selectively tracks upstream v0.15.51.
-
-> if you want to go fast, go deep first. pstack helps you write less, but higher quality code: rigorous agent workflows you can parallelize with confidence.
-
-## What it contains
-
-- **68 skills** under `skills/`, including:
-  - `poteto-mode`, the agent style skill that reads a request, picks a playbook (investigation, bug fix, shipping, autopilot, and more), and runs the other skills as steps
-  - 24 `principle-*` skills encoding engineering judgment (attack the premise, fix root causes, prove it works, and so on)
-  - workflow skills like `tdd`, `unslop`, `interrogate`, `swarm`, `benchmark-checklist`, and the `benny-*` automation guides
-  - `file-pr`, `full-stop`, and `leaving-pr-comments` from [TStack](https://github.com/t3dotgg/tstack) (MIT), for filing, verifying, and handing off PRs
-  - `deslop`, `control-cli`, and `control-ui`, vendored verbatim from the sibling [cursor/team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit) plugin (also MIT) so pstack's internal references resolve without a second plugin install
-- **2 subagents** under `agents/`: `poteto-agent` and `comment-sicko`
-- **Docs** under `docs/`: the pstack guide and the benny automation notes
-
-PR workflows stop at merge-ready and hand off to the operator. They never merge autonomously, enable auto-merge, join a merge queue, delegate merging, or force-push.
+One Devin plugin for taking an idea, ticket or bug report to a verified change. [PStack](https://github.com/cursor/plugins/tree/main/pstack) supplies the engineering playbooks, [Matt Pocock's skills](https://github.com/mattpocock/skills) cover planning, implementation and review, and [TStack](https://github.com/t3dotgg/tstack) handles PR filing and handoff.
 
 ## Install
 
-### Devin CLI and Devin Desktop
+Install the repository root **once**. The GitHub repository is still `GetMeElon-Workspace/pstack-port`; the plugin name and command prefix are now `dstack`.
+
+**Devin CLI or Desktop:**
 
 ```bash
-# From GitHub (this repo is a single plugin at the root)
 devin plugins install GetMeElon-Workspace/pstack-port
+```
 
-# Or a local checkout, for authoring: edits apply live, no update step
+**Devin Cloud:** in Customize, install the GitHub plugin from https://github.com/GetMeElon-Workspace/pstack-port.
+
+**Local authoring** (instead of the GitHub install):
+
+```bash
 git clone https://github.com/GetMeElon-Workspace/pstack-port.git
-devin plugins install --local ./pstack
+devin plugins install --local ./pstack-port
 ```
 
-Skills appear as `/pstack-port:<skill>` slash commands and are also picked up automatically when a skill description matches the task.
-
-### Devin Cloud
-
-In the web app, open your organization's plugin management (Customize) and install from the GitHub repo URL:
-
-```
-https://github.com/GetMeElon-Workspace/pstack-port
-```
-
-Because the plugin lives at the repository root, the plain repo URL installs it directly. Tree URLs that pin a subdirectory also work if this plugin is ever moved under a folder, for example `https://github.com/GetMeElon-Workspace/pstack-port/tree/main/plugins/pstack` (not needed today).
+Upgrading from the old port? Replace `/pstack-port:` with `/dstack:` in saved prompts. The original skill names still work under the new prefix. If your client still shows the old plugin, remove that entry and reinstall from the same repository. Don't install the three upstream plugins alongside Dstack.
 
 ## Get started
 
-1. Run `/pstack-port:setup-pstack` to pick a reasoning budget and choose models.
-2. Use `/pstack-port:poteto-mode` whenever a task needs rigor.
+Give [`/dstack:flow`](./skills/flow/SKILL.md) a goal and a way to tell whether it worked. Start at any stage. No tracker or model setup is required for a direct task.
 
-The [pstack guide](./docs/guide/README.md) walks a first real task end to end: setup, prompting, verification, and overnight runs. Unsure which skill fits? Ask `/pstack-port:poteto-help`.
-
-## Compatibility notes
-
-This port selectively imports upstream skills and adapts their workflows for Devin. A few upstream assumptions need translating:
-
-- **Subagents are local only.** `agents/` profiles (`poteto-agent`, `comment-sicko`) load in the Devin CLI and Devin Desktop, not in cloud Devin sessions. On cloud, poteto-mode's delegation guidance applies to child sessions instead.
-- **poteto-mode scripts need bun.** The bootstrap and PR watcher under `skills/poteto-mode/scripts/` run under [bun](https://bun.sh). The skill works without them.
-- **Cursor built-ins named in skills.** Some skills reference Cursor-only mechanisms: built-in skills like `create-skill`, `drive`, and `AskQuestion`, and `subagent_type`/`Task` tool semantics. On Devin, subagent semantics map to child sessions and plugin subagents; treat mentions of missing built-ins as guidance to follow by hand.
-- **cursor-team-kit skills are vendored.** Upstream pstack references `deslop`, `control-cli`, and `control-ui` from the sibling team-kit plugin. They are vendored here verbatim (MIT) so every reference resolves out of the box; `disable-model-invocation` flags were removed so Devin can invoke them.
-- **benny skills need an automation.** `benny-setup-benny`, `benny-triage-issue-reports`, and `benny-reproduce-and-fix-issues` describe an upstream automation that does not exist on Devin. They ship as guidance only; wire the equivalent with a Devin automation if you want the behavior.
-
-## Related ports
-
-[michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude) is an older Claude Code port of pstack (v0.9.x era). Its `plugins/pstack` subdirectory can be installed on Devin through the `.claude-plugin` manifest fallback. This repo is a Devin-native port of upstream v0.15.51 with the canonical `.devin-plugin` layout and vendored dependencies.
-
-## Updating from upstream
-
-This repo tracks [cursor/plugins](https://github.com/cursor/plugins) `pstack/`. To resync:
-
-```bash
-scripts/sync-upstream.sh           # upstream main, or pass a tag/SHA to pin
+```text
+/dstack:flow A timed-out export writes duplicate rows on retry. Reproduce it, fix it and verify one row per ID. Open a PR for review.
 ```
 
-The script re-copies upstream files while omitting `statechart` and preserving the TStack skills, re-applies the mechanical Devin transforms (frontmatter flag removal, name normalizations, manifest regeneration), and prints the synced SHA plus a review list. Reapply the port's PR handoff guardrails and documentation edits before committing. Provenance, the file map, and the transform list live in [UPSTREAM.md](./UPSTREAM.md).
+For this request the agent uses PStack's bug-fix playbook, Matt's diagnosis loop if the failure is hard to reproduce, and TStack's filing workflow. It stops at the PR. A request for advice or a plan stops before implementation.
 
-## Ports
+| If you want to… | Start here |
+|---|---|
+| Configure a project's tracker, triage labels and domain docs | [`/dstack:setup-matt-pocock-skills`](./skills/setup-matt-pocock-skills/SKILL.md) once before tracker-based workflows |
+| Stress-test an idea and record decisions | [`/dstack:grill-with-docs`](./skills/grill-with-docs/SKILL.md) or [`/dstack:grill-me`](./skills/grill-me/SKILL.md) without docs |
+| Publish an agreed plan and break it into work | [`/dstack:to-spec`](./skills/to-spec/SKILL.md), then [`/dstack:to-tickets`](./skills/to-tickets/SKILL.md) |
+| Build one ticket or a graph of tickets | [`/dstack:implement`](./skills/implement/SKILL.md) or [`/dstack:implement-spec`](./skills/implement-spec/SKILL.md) |
+| Investigate, build or verify directly | [`/dstack:poteto-mode`](./skills/poteto-mode/SKILL.md) |
+| Review a branch against the spec and standards | [`/dstack:code-review`](./skills/code-review/SKILL.md) with a base branch or commit |
+| Open a PR or follow it through checks and review | [`/dstack:file-pr`](./skills/file-pr/SKILL.md) or [`/dstack:full-stop`](./skills/full-stop/SKILL.md) |
+| Pick a specialist skill | [`/dstack:poteto-help`](./skills/poteto-help/SKILL.md) for playbooks or [`/dstack:ask-matt`](./skills/ask-matt/SKILL.md) for planning and productivity |
 
-The repo root stays the Devin plugin. Variants for other ecosystems (claude, codex) can join under `ports/<target>/` as valid plugins for their own target without changing the Devin install path.
+**Human merge only.** Dstack never merges PRs, delegates merging, enables auto-merge, joins a merge queue or force-pushes. Filing a PR does not by itself start monitoring.
 
-## Upstream and license
+## What's included
 
-Upstream: [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack), MIT, author Lauren Tan. Vendored skills: [cursor/plugins cursor-team-kit](https://github.com/cursor/plugins/tree/main/cursor-team-kit), MIT. See [LICENSE](./LICENSE).
+96 skills in one flat [skills](./skills/) directory: the Dstack router, 65 PStack-family skills (including Benny and three Cursor team-kit dependencies), three TStack skills and all 27 skills in Matt Pocock's v1.3.2 plugin. No second plugin, submodule or runtime download is needed.
+
+Two pairs had the same upstream name. Choose by intent:
+
+| PStack | Matt Pocock |
+|---|---|
+| [`tdd`](./skills/tdd/SKILL.md): focused bug regression | [`feature-tdd`](./skills/feature-tdd/SKILL.md): vertical slices at agreed interfaces |
+| [`teach`](./skills/teach/SKILL.md): explain how and why code works | [`teach-course`](./skills/teach-course/SKILL.md): keep lessons and progress across sessions |
+
+Skills can match by description. Matt's originally user-invoked workflows carry explicit-request instructions, not a runtime permission boundary. `pr` supplies body guidance; `file-pr` owns filing. [`leaving-pr-comments`](./skills/leaving-pr-comments/SKILL.md) covers review replies.
+
+## Devin compatibility
+
+- The [PStack guide](./docs/guide/README.md) describes upstream playbooks. Read bare skill names as `/dstack:<name>`. Cursor model rules, Custom Modes and shortcuts are not Devin settings. Use available Devin models and tools instead.
+- The two profiles in [agents](./agents/) are for CLI/Desktop. Use authorized child sessions or sequential checks on Cloud. Share commits or links across machines, not local paths.
+- Optional bootstrap and PR watcher scripts in [poteto-mode](./skills/poteto-mode/scripts/) use [Bun](https://bun.sh). The [Benny guides](./docs/benny/) require a separately configured automation. No automation runs on install.
+
+## Maintaining Dstack
+
+Run `node scripts/validate.mjs` before submitting changes. [UPSTREAM.md](./UPSTREAM.md) records the pinned revisions, file mappings, local adaptations and sync commands.
+
+MIT: [PStack and team-kit](./LICENSE) by Lauren Tan and contributors, [TStack](./LICENSE-TSTACK) by Theo Browne, [Matt Pocock's skills](./LICENSE-MATTPOCOCK) by Matt Pocock. See also the [PR visual credits](./skills/pr/CREDITS.md).

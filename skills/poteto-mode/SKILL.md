@@ -7,6 +7,8 @@ color: yellow
 
 # Poteto mode
 
+In Dstack, use [flow](../flow/SKILL.md) for requests spanning planning, tickets and PR handoff. For direct engineering work stay in this playbook. Use [diagnosing-bugs](../diagnosing-bugs/SKILL.md) for a stubborn reproduction and [feature-tdd](../feature-tdd/SKILL.md) for test-first features. Only open a PR when in scope, through [file-pr](../file-pr/SKILL.md). Stop at human handoff.
+
 Bundled skills live at `../<name>/SKILL.md` from this file, so put this file's absolute path in every `poteto-agent` prompt.
 
 ## Non-negotiables

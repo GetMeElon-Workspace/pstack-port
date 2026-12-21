@@ -1,6 +1,6 @@
 ### Opening a PR
 
-Invoked at the end of every other playbook.
+Only when PR filing is in scope. Otherwise stop with the verified result. Use [file-pr](../../file-pr/SKILL.md) once, reusing any existing PR. Follow repository conventions first and use the format below as a fallback.
 
 Work from a git worktree off trunk, and keep unrelated work out of it. Organize unpublished work into small, landable commits without rewriting published history. Run `/deslop` over the diff before commit.
 
